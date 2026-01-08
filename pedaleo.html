@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedaleo Bike Shop | Tienda de Bicicletas en Puerto Plata</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/96/000000/bicycle.png">
+    <style>
+        :root {
+            --primary-blue: #0077B6;
+            --secondary-blue: #00B4D8;
+            --accent-orange: #FF6B35;
+            --accent-yellow: #FFD166;
+            --dark-gray: #2D3142;
+            --light-gray: #F8F9FA;
+            --white: #FFFFFF;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-orange);
+            border-radius: 2px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: var(--accent-orange);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background: var(--primary-blue);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--accent-orange);
+            color: var(--accent-orange);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-orange);
+            color: var(--white);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            color: var(--accent-orange);
+            font-size: 2.5rem;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+        }
+
+        .logo-text span {
+            color: var(--accent-orange);
+        }
+
+        .logo-tagline {
+            font-size: 0.8rem;
+            color: var(--dark-gray);
+            margin-top: 2px;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-orange);
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--accent-orange);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark-gray);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 119, 182, 0.85), rgba(0, 180, 216, 0.9)), url('https://bicicentro.com.do/wp-content/uploads/2026/01/BICICLETAS-1-1.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--white);
+            padding: 180px 0 120px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .hero .btn {
+            background: var(--accent-orange);
+            border: 2px solid var(--accent-orange);
+        }
+
+        .hero .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .hero .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary-blue);
+        }
+
+        /* Services */
+        .services {
+            background-color: var(--light-gray);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--accent-orange);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        /* Featured Products */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-content {
+            padding: 25px;
+        }
+
+        .product-category {
+            display: inline-block;
+            background: var(--light-gray);
+            color: var(--primary-blue);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            color: var(--accent-orange);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        /* About */
+        .about {
+            background-color: var(--light-gray);
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-features {
+            margin-top: 30px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .about-feature i {
+            color: var(--accent-orange);
+            font-size: 1.5rem;
+            margin-right: 15px;
+            min-width: 30px;
+        }
+
+        /* Contact */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+        }
+
+        .contact-info h3 {
+            color: var(--white);
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .contact-item i {
+            font-size: 1.3rem;
+            color: var(--accent-yellow);
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+
+        .contact-item h4 {
+            color: var(--accent-yellow);
+            margin-bottom: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent-orange);
+            transform: translateY(-5px);
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.1);
+        }
+
+        /* Map */
+        .map {
+            padding: 0;
+            height: 500px;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 100%;
+            border-radius: 0;
+            overflow: hidden;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 80px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .footer-col h3:after {
+            background: var(--accent-orange);
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo .logo-icon {
+            font-size: 2rem;
+        }
+
+        .footer-logo .logo-text {
+            font-size: 1.5rem;
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 50px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            animation: slideUp 0.5s ease;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-gray);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--accent-orange);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2.2rem; }
+            
+            .about-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 15px;
+            }
+            
+            nav ul {
+                display: none;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 150px 0 100px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            section {
+                padding: 70px 0;
+            }
+            
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            
+            .services-grid,
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#home" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bicycle"></i>
+                </div>
+                <div>
+                    <div class="logo-text">PEDALEO<span>BIKE</span></div>
+                    <div class="logo-tagline">TIENDA & TALLER</div>
+                </div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="mainMenu">
+                    <li><a href="#home">Inicio</a></li>
+                    <li><a href="#services">Servicios</a></li>
+                    <li><a href="#products">Productos</a></li>
+                    <li><a href="#about">Nosotros</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Tu Tienda de Bicicletas en Puerto Plata</h1>
+            <p>Venta, reparación y mantenimiento de bicicletas. Expertos en ciclismo con más de 10 años sirviendo a la comunidad de Puerto Plata. ¡Ven y descubre la mejor experiencia ciclista!</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn">Contáctanos</a>
+                <a href="#services" class="btn btn-secondary">Nuestros Servicios</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2>Nuestros Servicios</h2>
+            <p style="max-width: 700px; margin-bottom: 40px; color: var(--dark-gray);">Ofrecemos servicios profesionales para todas tus necesidades ciclistas. Desde reparaciones básicas hasta ajustes especializados.</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Reparación y Mantenimiento</h3>
+                    <p>Reparaciones generales, ajustes, cambio de piezas y mantenimiento preventivo para que tu bicicleta siempre esté en perfecto estado.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>Venta de Bicicletas</h3>
+                    <p>Amplia selección de bicicletas nuevas y usadas. Montaña, ruta, urbanas y eléctricas. Marcas líderes y opciones para todos los presupuestos.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Accesorios y Repuestos</h3>
+                    <p>Todo lo que necesitas para tu bicicleta: cascos, luces, candados, ropa, herramientas y repuestos originales de las mejores marcas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <h2>Productos Destacados</h2>
+            <p style="max-width: 700px; margin-bottom: 40px; color: var(--dark-gray);">Descubre nuestra selección de bicicletas y accesorios de calidad.</p>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://bicicentro.com.do/wp-content/uploads/2025/12/BICICLETAS-9.png');"></div>
+                    <div class="product-content">
+                        <div class="product-category">Montaña</div>
+                        <h3>Bicicleta MTB Profesional</h3>
+                        <p>Suspensión completa, cuadro de aluminio, transmisión 21 velocidades. Perfecta para senderos de Puerto Plata.</p>
+                        <div class="product-price">RD$ 25,000</div>
+                        <a href="#contact" class="btn" style="width: 100%; text-align: center;">Consultar Disponibilidad</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://bicicentro.com.do/wp-content/uploads/2025/05/1.jpg');"></div>
+                    <div class="product-content">
+                        <div class="product-category">Ruta</div>
+                        <h3>Bicicleta de Carretera</h3>
+                        <p>Cuadro de carbono, gruposet Shimano 105, ruedas de alta gama. Ideal para recorrer la costa norte.</p>
+                        <div class="product-price">RD$ 45,000</div>
+                        <a href="#contact" class="btn" style="width: 100%; text-align: center;">Consultar Disponibilidad</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://media-www.canadiantire.ca/product/seasonal-gardening/cycling/bicycles/0710127/raleigh-bluff-26-in-blue-feca11c0-1a26-40ad-b39f-6ff7178fba58-jpgrendition.jpg?impolicy=gZoom');"></div>
+                    <div class="product-content">
+                        <div class="product-category">Urbana</div>
+                        <h3>Bicicleta City Bike</h3>
+                        <p>Comfortable y práctica para la ciudad. Incluye canasta, portaequipajes y sistema de iluminación.</p>
+                        <div class="product-price">RD$ 15,000</div>
+                        <a href="#contact" class="btn" style="width: 100%; text-align: center;">Consultar Disponibilidad</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://bicicentro.com.do/wp-content/uploads/2023/11/Patron.jpg');"></div>
+                    <div class="product-content">
+                        <div class="product-category">Eléctrica</div>
+                        <h3>Bicicleta Eléctrica</h3>
+                        <p>Autonomía 60km, motor 250W, batería extraíble. Perfecta para recorrer Puerto Plata sin esfuerzo.</p>
+                        <div class="product-price">RD$ 55,000</div>
+                        <a href="#contact" class="btn" style="width: 100%; text-align: center;">Consultar Disponibilidad</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-container">
+                <div class="about-content">
+                    <h2>Sobre Pedaleo Bike Shop</h2>
+                    <p>Con más de una década de experiencia, Pedaleo Bike Shop es la tienda de bicicletas líder en Puerto Plata. Nos especializamos en ofrecer productos de calidad y servicios profesionales para ciclistas de todos los niveles.</p>
+                    
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Expertos Certificados</h4>
+                                <p>Nuestro equipo está certificado por las principales marcas del sector.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Garantía en Servicios</h4>
+                                <p>Todos nuestros trabajos incluyen garantía de 30 días en repuestos y mano de obra.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Servicio Personalizado</h4>
+                                <p>Atención personalizada y asesoramiento profesional para cada cliente.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="btn" style="margin-top: 20px;">Visítanos Hoy</a>
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://scontent-ord5-3.xx.fbcdn.net/v/t51.75761-15/504645999_18364584286183976_321286142665207557_n.webp?stp=dst-jpg_tt6&_nc_cat=106&ccb=1-7&_nc_sid=127cfc&_nc_ohc=Jy52xq9WbDsQ7kNvwFfUVnF&_nc_oc=AdlToORjILnd4Q2nn4QuJLOzgXpQr4Pzi1EVWwZPSukAEEC7LUh0WllsCSxo7ceUN80&_nc_zt=23&_nc_ht=scontent-ord5-3.xx&_nc_gid=sCStsqccn9k-bbuFPYyiow&oh=00_AfoPe141vHdYSc6KieKblMLGnvg4r5bMMuw9AMhjA2zyxg&oe=6966006B" alt="Taller de bicicletas">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>Contacto</h2>
+            <p style="max-width: 700px; margin-bottom: 40px; color: var(--dark-gray);">Ven a visitarnos o contáctanos para cualquier consulta sobre productos o servicios.</p>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Información de Contacto</h3>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Dirección</h4>
+                            <p> Av. Luis Ginebra, Puerto Plata 57000, República Dominicana</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Teléfono</h4>
+                            <p><a href="tel:+18093200165" style="color: white; text-decoration: none;">+1 809-320-0165</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Horario de Atención</h4>
+                            <p>Lunes - Viernes: 8:00 AM - 6:00 PM<br>
+                               Sábados: 9:00 AM - 2:00 PM<br>
+                               Domingos: Cerrado</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p><a href="mailto:info@pedaleobikeshop.com" style="color: white; text-decoration: none;">info@pedaleobikeshop.com</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/pedaleo.bike/" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3 style="color: var(--dark-gray); margin-bottom: 30px;">Envíanos un Mensaje</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nombre Completo *</label>
+                            <input type="text" id="name" name="name" required placeholder="Tu nombre">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Teléfono *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="809-xxx-xxxx">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="tu@email.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service">Tipo de Consulta</label>
+                            <select id="service" name="service">
+                                <option value="">Selecciona una opción</option>
+                                <option value="repair">Reparación</option>
+                                <option value="purchase">Compra de bicicleta</option>
+                                <option value="parts">Repuestos/Accesorios</option>
+                                <option value="other">Otro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Mensaje *</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Describe tu consulta o necesidad..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn" style="width: 100%;">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map">
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.082598511934!2d-70.70012322468044!3d18.476915471983774!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8eb0c4c2b7c0b7b1%3A0x8c3b9d6c1c1c1c1c!2sAv.%20Luis%20Ginebra%2C%20Puerto%20Plata%2057000%2C%20Rep%C3%BAblica%20Dominicana!5e0!3m2!1ses!2sus!4v1690000000000!5m2!1ses!2sus" width="100%" height="500" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-bicycle"></i>
+                        </div>
+                        <div class="logo-text">PEDALEO<span>BIKE</span></div>
+                    </div>
+                    <p>Tu tienda de confianza para todas tus necesidades ciclistas en Puerto Plata. Calidad, servicio y pasión por el ciclismo.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Horario</h3>
+                    <ul class="hours-list">
+                        <li><span>Lunes - Viernes</span> <span>8:00 AM - 6:00 PM</span></li>
+                        <li><span>Sábados</span> <span>9:00 AM - 2:00 PM</span></li>
+                        <li><span>Domingos</span> <span>Cerrado</span></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contacto Rápido</h3>
+                    <ul class="hours-list">
+                        <li><span><i class="fas fa-phone" style="margin-right: 10px;"></i> Teléfono</span> <span><a href="tel:+18093200165" style="color: white; text-decoration: none;">809-320-0165</a></span></li>
+                        <li><span><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Dirección</span> <span>Av. Luis Ginebra</span></li>
+                        <li><span><i class="fas fa-instagram" style="margin-right: 10px;"></i> Instagram</span> <span><a href="https://www.instagram.com/pedaleo.bike/" target="_blank" style="color: white; text-decoration: none;">@pedaleo.bike</a></span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Pedaleo Bike Shop. Todos los derechos reservados. | Puerto Plata, República Dominicana</p>
+                <p style="margin-top: 10px; font-size: 0.8rem;">Diseñado por David Toribio para la comunidad ciclista de Puerto Plata</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div style="font-size: 4rem; color: var(--accent-orange); margin-bottom: 20px;">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 style="color: var(--dark-gray);">¡Mensaje Enviado!</h2>
+            <p style="margin: 20px 0; color: var(--dark-gray);">Gracias por contactar a <strong>Pedaleo Bike Shop</strong>. Hemos recibido tu mensaje y nos pondremos en contacto contigo en las próximas 24 horas.</p>
+            <p style="margin-bottom: 30px; color: var(--dark-gray);">Para consultas urgentes, llámanos al <strong>809-320-0165</strong>.</p>
+            <button class="btn" id="closeModalBtn">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainMenu = document.getElementById('mainMenu');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mainMenu.classList.toggle('active');
+            const icon = this.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#mainMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainMenu.classList.remove('active');
+                mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.15)';
+                header.style.padding = '10px 0';
+            } else {
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+                header.style.padding = '0';
+            }
+        });
+        
+        // Contact Form Submission
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loading state
+            const originalText = submitBtn.textContent;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+            submitBtn.disabled = true;
+            
+            // Simulate form submission
+            setTimeout(() => {
+                // Get form data
+                const name = document.getElementById('name').value;
+                const phone = document.getElementById('phone').value;
+                const service = document.getElementById('service').value;
+                
+                // Show success modal
+                document.getElementById('successModal').style.display = 'flex';
+                
+                // Reset form
+                contactForm.reset();
+                
+                // Reset button
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                
+                // Log form data (in a real app, you would send this to a server)
+                console.log('Form submitted:', { name, phone, service });
+            }, 1500);
+        });
+        
+        // Modal functionality
+        const closeModal = document.getElementById('closeModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const successModal = document.getElementById('successModal');
+        
+        closeModal.addEventListener('click', () => {
+            successModal.style.display = 'none';
+        });
+        
+        closeModalBtn.addEventListener('click', () => {
+            successModal.style.display = 'none';
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === successModal) {
+                successModal.style.display = 'none';
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: target.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // WhatsApp quick contact
+        const whatsappBtn = document.querySelector('a[title="WhatsApp"]');
+        whatsappBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const phone = '18093200165';
+            const message = 'Hola Pedaleo Bike Shop, me interesa información sobre sus productos y servicios.';
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+        });
+        
+        // Instagram link
+        const instagramBtn = document.querySelector('a[title="Instagram"]');
+        instagramBtn.addEventListener('click', function(e) {
+            // Already has target="_blank" in HTML
+        });
+        
+        // Product inquiry buttons
+        document.querySelectorAll('.product-card .btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productName = this.closest('.product-card').querySelector('h3').textContent;
+                document.getElementById('message').value = `Me interesa obtener información sobre: ${productName}`;
+                
+                // Scroll to contact form
+                document.getElementById('contact').scrollIntoView({
+                    behavior: 'smooth'
+                });
+                
+                // Focus on message field
+                document.getElementById('message').focus();
+            });
+        });
+        
+        // Initialize
+        console.log('Pedaleo Bike Shop website loaded successfully!');
+        console.log('Contact: 809-320-0165 | Address: Av. Luis Ginebra, Puerto Plata');
+    </script>
+</body>
+</html>
